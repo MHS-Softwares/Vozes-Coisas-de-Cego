@@ -7,6 +7,17 @@ ou com baixa visão que usam o TalkBack.
 
 # Atualizações
 
+## v1.2
+
+- **Duas vozes novas: Rodrigo R A e Dayana.** Agora são cinco vozes: Meriellen, Michel,
+  Daiane, Rodrigo R A e Dayana.
+- **Os apps passam a ver as vozes pelo nome.** Em apps que deixam escolher a voz do motor
+  (o ZapFalado, por exemplo), a lista antes mostrava só idiomas ("português (Brasil)").
+  Agora mostra as pessoas: "português (Brasil) - Meriellen", "... - Michel", "... - Daiane",
+  "... - Rodrigo R A", "... - Dayana". A voz escolhida por um app vale só para os pedidos
+  dele. O TalkBack, que escolhe apenas o idioma, continua falando com a voz que você deixou
+  na tela do app.
+
 ## v1.1
 
 - **Nova voz: Daiane.** Agora são três vozes: Meriellen, Michel e Daiane.
@@ -58,7 +69,7 @@ Abra o app "Vozes Coisas de Cego" no celular. De cima para baixo:
 
 ## Voz
 
-- **Voz**: escolha entre **Meriellen** (a voz padrão), **Michel** e **Daiane**. Ao escolher, o app já
+- **Voz**: escolha entre **Meriellen** (a voz padrão), **Michel**, **Daiane**, **Rodrigo R A** e **Dayana**. Ao escolher, o app já
   fala uma frase de apresentação com a voz nova.
 - A troca **vale na hora**. O TalkBack (ou qualquer leitor de telas que use este
   mecanismo) passa a falar com a voz nova já na próxima frase. Não precisa reiniciar

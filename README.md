@@ -4,20 +4,20 @@ Motor de **texto para fala** para Android com vozes neurais, **100% offline** pa
 e funciona como a voz do sistema (TalkBack e outros leitores de tela). Feito para usuários cegos
 e com baixa visão, e pensado para responder rápido ao leitor de telas.
 
-O APK traz três vozes clonadas no Gradium Studio, falando português do Brasil:
-**Meriellen** (dona do projeto Coisas de Cego), **Michel** e **Daiane**. O motor também fala inglês, espanhol,
+O APK traz cinco vozes clonadas no Gradium Studio, falando português do Brasil:
+**Meriellen** (dona do projeto Coisas de Cego), **Michel**, **Daiane**, **Rodrigo R A** e **Dayana**. O motor também fala inglês, espanhol,
 francês e alemão com a voz escolhida. A voz se troca na tela do app e **a troca vale na hora**, sem
 reiniciar o leitor de telas.
 
 > **Uso não comercial.** O modelo de voz (Phonon 40M, da Gradium) é CC BY-NC 4.0.
 > Veja [THIRD_PARTY.md](THIRD_PARTY.md).
 
-Este projeto é um irmão do Michel Henrique TTS: mesmo motor, com a escolha entre as três vozes.
+Este projeto é um irmão do Michel Henrique TTS: mesmo motor, com a escolha entre as cinco vozes.
 Os dois apps podem ficar instalados juntos (pacotes diferentes).
 
 ## Baixar
 
-Na página de **Releases**: o APK (`Vozes-Coisas-de-Cego-1.1.apk`, cerca de 103 MB, só arm64)
+Na página de **Releases**: o APK (`Vozes-Coisas-de-Cego-1.2.apk`, cerca de 103 MB, só arm64)
 e o **manual** em texto (`Manual das Vozes Coisas de Cego.txt`).
 
 **Atualizações pelo próprio app (a partir da 1.1).** Na tela do app, em **Atualizações**, o botão
@@ -33,8 +33,11 @@ Para ativar: Ajustes do Android, Texto para fala, Mecanismo preferido, **Vozes C
 
 ## O que ele faz
 
-- **Três vozes** (Meriellen, Michel e Daiane), com troca **em tempo real**: o app lê a voz escolhida a cada frase
+- **Cinco vozes** (Meriellen, Michel, Daiane, Rodrigo R A e Dayana), com troca **em tempo real**: o app lê a voz escolhida a cada frase
   e o motor troca de voz em cerca de 1 ms, sem recarregar o modelo.
+- **A lista de vozes do Android mostra as pessoas** (Meriellen, Michel, Daiane, Rodrigo R A, Dayana): um app que deixa escolher
+  a voz do motor, como o ZapFalado, lista os nomes, e a voz escolhida por ele vale só para os pedidos dele. O leitor de telas, que
+  escolhe só o idioma, segue a voz da tela do app. Os idiomas continuam na lista, para o Android saber que o motor os fala.
 - **Velocidade, tom e volume** ajustáveis, junto com os do Android e do TalkBack (dá para
   ignorar os do Android, se você preferir).
 - **Cache de frases**, separado por voz: guarda o áudio de cada frase já falada (memória e disco) e pré-gera,
@@ -67,7 +70,7 @@ O repositório tem só o **código**. O modelo, as bibliotecas nativas e as voze
 | Arquivo | Onde colocar |
 |---|---|
 | `config.json`, `tokenizer.json` e `model.q8.gguf` do Phonon 40M multilingual | `app/src/main/assets/model/` |
-| As vozes exportadas do Gradium Studio (`.safetensors`): `Meriellen.safetensors`, `Michel.safetensors`, `Daiane.safetensors` (e uma cópia `default.safetensors`) | `app/src/main/assets/model/voices/` |
+| As vozes exportadas do Gradium Studio (`.safetensors`): `Meriellen.safetensors`, `Michel.safetensors`, `Daiane.safetensors`, `Rodrigo R A.safetensors`, `Dayana.safetensors` (e uma cópia `default.safetensors`) | `app/src/main/assets/model/voices/` |
 | `libptts_ffi.so` e `libptts_ffi_compat.so` (arm64) | `app/src/main/jniLibs/arm64-v8a/` |
 
 Para acrescentar outra voz: coloque o arquivo em `voices/`, inclua o nome em `Vozes.LISTA`

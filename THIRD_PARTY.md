@@ -35,6 +35,10 @@ enganar alguém, não é permitido.
   Coisas de Cego. A distribuição desta voz depende da autorização dela.
 - `voices/Daiane.safetensors`: voz clonada de **Daiane**. A distribuição desta voz depende da
   autorização dela.
+- `voices/Rodrigo R A.safetensors`: voz clonada de **Rodrigo R A**. A distribuição desta voz depende da
+  autorização dele.
+- `voices/Dayana.safetensors`: voz clonada de **Dayana**. A distribuição desta voz depende da
+  autorização dela.
 
 ## Nomes dos emojis
 

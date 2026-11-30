@@ -8,7 +8,7 @@ import java.io.IOException
 /** O motor abre o modelo por caminho de arquivo, entao copiamos do APK para a pasta do app uma vez. */
 object ModelStore {
     /** Muda quando o modelo ou a voz mudam: refaz a copia do modelo e apaga o cache de frases. */
-    const val PACOTE = "vozes-q8-v3"
+    const val PACOTE = "vozes-q8-v4"
 
     fun pasta(ctx: Context) = File(ctx.filesDir, "model")
 

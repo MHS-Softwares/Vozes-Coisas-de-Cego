@@ -6,7 +6,7 @@ import java.util.Locale
 /** As vozes que vem dentro do app (cada uma e um arquivo voices/Nome.safetensors do modelo). */
 object Vozes {
     /** Na ordem em que aparecem na tela. O nome e o do arquivo, sem o .safetensors. */
-    val LISTA = listOf("Meriellen", "Michel", "Daiane")
+    val LISTA = listOf("Meriellen", "Michel", "Daiane", "Rodrigo R A", "Dayana")
     const val PADRAO = "Meriellen"
 
     /** Devolve o nome certo da voz (sem diferenca de maiusculas) ou a voz padrao se nao existir. */
@@ -15,6 +15,18 @@ object Vozes {
         if (n.equals(NOME_ANTIGO, ignoreCase = true)) return "Meriellen"
         return LISTA.firstOrNull { it.equals(n, ignoreCase = true) } ?: PADRAO
     }
+
+    /**
+     * A voz de uma PESSOA pedida por um app pela lista de vozes do Android (Voice.getName), ou null se o nome nao for de nenhuma
+     * pessoa (por exemplo, o das vozes de idioma): ai vale a voz escolhida na tela do app, como sempre.
+     */
+    fun dePedido(nomeNoAndroid: String?): String? {
+        val n = nomeNoAndroid?.trim() ?: return null
+        return LISTA.firstOrNull { it.equals(n, ignoreCase = true) }
+    }
+
+    /** Os nomes que o motor mostra aos apps: uma voz por pessoa primeiro, depois as vozes de idioma. Nunca repete um nome. */
+    fun nomesNoAndroid(vozesDeIdioma: List<String>): List<String> = (LISTA + vozesDeIdioma).distinct()
 
     /** Nome que o app usava antes de acertarem a grafia (Merielen): vira Meriellen. */
     private const val NOME_ANTIGO = "Merielen"
@@ -30,7 +42,7 @@ object Vozes {
     fun pastaDoCache(cacheDir: File, voz: String): File = File(cacheDir, "fala-" + valida(voz).lowercase(Locale.ROOT))
 
     /** Vozes de mulher: a apresentacao em portugues diz "Eu sou a ...". */
-    private val FEMININAS = setOf("Meriellen", "Daiane")
+    private val FEMININAS = setOf("Meriellen", "Daiane", "Dayana")
 
     private fun artigo(voz: String) = if (voz in FEMININAS) "a" else "o"
 

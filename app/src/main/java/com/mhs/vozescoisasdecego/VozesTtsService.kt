@@ -13,7 +13,7 @@ import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 
-/** Motor de texto para fala do Android com as vozes do projeto Coisas de Cego (Meriellen, Michel e Daiane). */
+/** Motor de texto para fala do Android com as vozes do projeto Coisas de Cego (Meriellen, Michel, Daiane, Rodrigo R A e Dayana). */
 class VozesTtsService : TextToSpeechService() {
     private companion object {
         const val TAG = "VozesTTS"
@@ -27,6 +27,9 @@ class VozesTtsService : TextToSpeechService() {
         )
 
         fun nomeDaVoz(l: Locale) = "coisas-de-cego-" + l.language + "-" + l.country
+
+        /** As vozes das pessoas aparecem como portugues do Brasil (e' o idioma delas); o motor fala os outros idiomas com a voz escolhida. */
+        val LOCALE_DAS_PESSOAS = Locale("pt", "BR")
     }
 
     private lateinit var motor: PhononEngine
@@ -61,11 +64,23 @@ class VozesTtsService : TextToSpeechService() {
 
     override fun onGetLanguage(): Array<String> = idiomaAtual
 
-    override fun onGetVoices(): MutableList<Voice> =
-        VOZES.map { Voice(nomeDaVoz(it), it, Voice.QUALITY_HIGH, Voice.LATENCY_NORMAL, false, emptySet()) }.toMutableList()
+    /**
+     * A lista de vozes que os apps enxergam (TextToSpeech.getVoices). Primeiro UMA VOZ POR PESSOA, com o nome dela (Meriellen, Michel,
+     * Daiane, Rodrigo R A, Dayana): e' isso que um app como o ZapFalado mostra ao escolher a voz. Depois vem uma voz por idioma,
+     * que fala com a voz escolhida na tela do app: ela mantem os idiomas que o Android lista para este motor (a lista de idiomas
+     * vem dos locais das vozes) e e' o que o leitor de telas usa, que escolhe so o idioma.
+     */
+    override fun onGetVoices(): MutableList<Voice> {
+        val pessoas = Vozes.LISTA.map { Voice(it, LOCALE_DAS_PESSOAS, Voice.QUALITY_HIGH, Voice.LATENCY_NORMAL, false, emptySet()) }
+        val idiomas = VOZES.map { Voice(nomeDaVoz(it), it, Voice.QUALITY_HIGH, Voice.LATENCY_NORMAL, false, emptySet()) }
+        return (pessoas + idiomas).toMutableList()
+    }
+
+    private fun nomeConhecido(name: String?): Boolean =
+        name != null && (Vozes.dePedido(name) != null || VOZES.any { nomeDaVoz(it) == name })
 
     override fun onIsValidVoiceName(name: String?): Int =
-        if (VOZES.any { nomeDaVoz(it) == name }) TextToSpeech.SUCCESS else TextToSpeech.ERROR
+        if (nomeConhecido(name)) TextToSpeech.SUCCESS else TextToSpeech.ERROR
 
     override fun onLoadVoice(name: String?): Int = onIsValidVoiceName(name)
 
@@ -100,7 +115,9 @@ class VozesTtsService : TextToSpeechService() {
         val velocidade = Velocidade.bruta(prefs.velocidade, request.speechRate, prefs.seguirVelocidadeAndroid)
         val tom = Velocidade.tom(prefs.tom, request.pitch, prefs.seguirTomAndroid)
         val volume = prefs.volume
-        val voz = prefs.voz // lida a cada fala: trocar a voz na tela vale a partir da proxima frase
+        // A voz de uma pessoa escolhida pelo app (setVoice) vale para este pedido; sem isso (o leitor de telas escolhe so o
+        // idioma), vale a voz da tela, lida a cada fala: trocar a voz na tela vale a partir da proxima frase.
+        val voz = Vozes.dePedido(request.voiceName) ?: prefs.voz
         val pedido = "Voz $voz. O Android pediu velocidade ${request.speechRate} e tom ${request.pitch} " +
             "(100 é normal). Falei com velocidade ${"%.2f".format(Locale.US, velocidade)}x e tom ${"%.2f".format(Locale.US, tom)}x."
         prefs.ultimoPedido = pedido
